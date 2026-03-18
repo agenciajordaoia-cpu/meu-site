@@ -556,6 +556,100 @@
   .reveal { opacity:0; transform:translateY(32px); transition: opacity .75s ease, transform .75s ease; }
   .reveal.visible { opacity:1; transform:translateY(0); }
 
+  /* ── CONTACT FORM ── */
+  .contact { padding: 120px 72px; border-top: 1px solid var(--border); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 100px; align-items: start; margin-top: 72px; }
+  .contact-info { position: sticky; top: 120px; }
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 400; font-style: italic;
+    color: var(--silver); line-height: 1.8; margin-bottom: 48px;
+    padding-left: 16px; border-left: 1px solid var(--gold);
+  }
+  .contact-detail { display: flex; flex-direction: column; gap: 20px; }
+  .contact-detail-item { display: flex; gap: 14px; align-items: flex-start; }
+  .cd-icon {
+    width: 36px; height: 36px; border: 1px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: .85rem; flex-shrink: 0; color: var(--gold);
+  }
+  .cd-label { font-size: 0.65rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--mid); margin-bottom: 4px; }
+  .cd-value { font-size: .875rem; font-weight: 400; color: var(--light); }
+
+  .form-wrap { border: 1px solid var(--border); padding: 52px; background: var(--dark); position: relative; }
+  .form-wrap::before {
+    content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px;
+    border: 1px solid var(--border); pointer-events: none;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-label { font-size: 0.65rem; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--mid); }
+  .form-label span { color: var(--gold); }
+  .form-input {
+    background: var(--dark2); border: 1px solid var(--border2); border-radius: 2px;
+    padding: 13px 16px; color: var(--offwhite);
+    font-family: 'DM Sans', sans-serif; font-size: .875rem; font-weight: 300;
+    outline: none; transition: border-color .2s, background .2s; width: 100%;
+  }
+  .form-input::placeholder { color: var(--mid); }
+  .form-input:focus { border-color: rgba(184,168,122,0.4); background: var(--dark3); }
+  .form-select {
+    appearance: none; -webkit-appearance: none; cursor: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234a4a4a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+  }
+  .form-select option { background: var(--dark2); color: var(--offwhite); }
+  .form-textarea { resize: vertical; min-height: 100px; }
+
+  .form-submit { margin-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .submit-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 40px; background: var(--white); color: var(--black);
+    font-family: 'DM Sans', sans-serif; font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; border-radius: 2px; border: none;
+    cursor: none; transition: background .2s, transform .2s;
+  }
+  .submit-btn:hover:not(:disabled) { background: var(--gold); transform: translateY(-2px); }
+  .submit-btn:disabled { opacity: .5; }
+  .submit-btn .btn-loader {
+    display: none; width: 16px; height: 16px;
+    border: 2px solid rgba(0,0,0,.25); border-top-color: var(--black);
+    border-radius: 50%; animation: spin2 .7s linear infinite;
+  }
+  .submit-btn.loading .btn-text { display: none; }
+  .submit-btn.loading .btn-loader { display: block; }
+  @keyframes spin2 { to { transform: rotate(360deg); } }
+  .form-note { font-size: 0.65rem; letter-spacing: 1px; color: var(--mid); line-height: 1.6; }
+
+  /* SUCCESS STATE */
+  .form-success {
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 60px 40px; min-height: 300px;
+  }
+  .form-success.show { display: flex; }
+  .form-fields.hide { display: none; }
+  .success-icon { font-size: 3rem; margin-bottom: 24px; }
+  .success-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600; color: var(--white); margin-bottom: 12px;
+  }
+  .success-desc { font-size: .9rem; font-weight: 300; color: var(--silver); line-height: 1.7; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 32px; right: 32px;
+    padding: 16px 24px; border: 1px solid var(--border2);
+    background: var(--dark2); color: var(--offwhite);
+    font-size: .8rem; font-weight: 500; letter-spacing: .5px;
+    border-radius: 2px; z-index: 9000;
+    transform: translateY(20px); opacity: 0; transition: all .4s ease;
+    display: flex; align-items: center; gap: 10px; max-width: 340px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.success { border-color: rgba(37,211,102,.3); }
+  .toast.error   { border-color: rgba(255,80,80,.3); }
+
   /* RESPONSIVE */
   @media (max-width: 960px) {
     nav { padding: 18px 24px; }
@@ -575,6 +669,11 @@
     .benefits-grid { grid-template-columns:repeat(2,1fr); }
     .cta-section { padding:80px 24px; }
     .cta-inner { grid-template-columns:1fr; gap:40px; }
+    .contact { padding:80px 24px; }
+    .contact-inner { grid-template-columns:1fr; gap:48px; }
+    .contact-info { position:static; }
+    .form-wrap { padding:28px 20px; }
+    .form-grid { grid-template-columns:1fr; }
     footer { padding:28px 24px; flex-direction:column; text-align:center; }
   }
 </style>
@@ -591,6 +690,7 @@
     <li><a href="#servicos">Serviços</a></li>
     <li><a href="#processo">Processo</a></li>
     <li><a href="#beneficios">Benefícios</a></li>
+    <li><a href="#contato">Contato</a></li>
   </ul>
   <a href="https://wa.me/5531995968189?text=Olá!%20Quero%20saber%20mais%20sobre%20automação" class="nav-cta" target="_blank">Fale Conosco</a>
 </nav>
@@ -819,6 +919,112 @@
   </div>
 </section>
 
+<!-- CONTACT FORM -->
+<section class="contact" id="contato">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-eyebrow">Entre em Contato</div>
+      <h2 class="section-title">Vamos conversar<br>sobre o seu negócio</h2>
+    </div>
+    <p class="section-desc">Preencha o formulário e entraremos em contato em até 1 hora para seu diagnóstico gratuito.</p>
+  </div>
+
+  <div class="contact-inner">
+    <!-- INFO -->
+    <div class="contact-info reveal">
+      <p class="contact-tagline">
+        "A automação não substitui pessoas — ela libera o potencial delas para o que realmente importa."
+      </p>
+      <div class="contact-detail">
+        <div class="contact-detail-item">
+          <div class="cd-icon">📱</div>
+          <div>
+            <p class="cd-label">WhatsApp</p>
+            <p class="cd-value">(31) 99596-8189</p>
+          </div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="cd-icon">📍</div>
+          <div>
+            <p class="cd-label">Localização</p>
+            <p class="cd-value">Belo Horizonte, Minas Gerais</p>
+          </div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="cd-icon">⏱</div>
+          <div>
+            <p class="cd-label">Atendimento</p>
+            <p class="cd-value">24h por dia, 7 dias por semana</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-wrap reveal">
+      <!-- SUCCESS STATE -->
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">✦</div>
+        <h3 class="success-title">Recebemos seu contato!</h3>
+        <p class="success-desc">Em breve nossa equipe entrará em contato para agendar seu diagnóstico gratuito. Fique atento ao seu WhatsApp e e-mail.</p>
+      </div>
+
+      <!-- FIELDS -->
+      <div class="form-fields" id="formFields">
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label" for="nome">Nome completo <span>*</span></label>
+            <input class="form-input" type="text" id="nome" name="nome" placeholder="Seu nome" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">E-mail <span>*</span></label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="seu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="telefone">WhatsApp / Telefone <span>*</span></label>
+            <input class="form-input" type="tel" id="telefone" name="telefone" placeholder="(31) 99999-9999" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="instagram">Instagram da empresa</label>
+            <input class="form-input" type="text" id="instagram" name="instagram" placeholder="@suaempresa">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="linkedin">LinkedIn da empresa</label>
+            <input class="form-input" type="text" id="linkedin" name="linkedin" placeholder="linkedin.com/company/...">
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="segmento">Segmento do negócio</label>
+            <select class="form-input form-select" id="segmento" name="segmento">
+              <option value="" disabled selected>Selecione seu segmento</option>
+              <option>Comércio / Varejo</option>
+              <option>Serviços</option>
+              <option>Saúde</option>
+              <option>Educação</option>
+              <option>Imobiliário</option>
+              <option>Financeiro</option>
+              <option>Tecnologia</option>
+              <option>Indústria</option>
+              <option>Outro</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="mensagem">Como podemos ajudar?</label>
+            <textarea class="form-input form-textarea" id="mensagem" name="mensagem" placeholder="Descreva brevemente o que você quer automatizar no seu negócio..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-submit">
+          <button class="submit-btn" id="submitBtn" type="button" onclick="submitForm()">
+            <span class="btn-text">Enviar mensagem</span>
+            <div class="btn-loader"></div>
+          </button>
+          <p class="form-note">Seus dados são confidenciais<br>e nunca serão compartilhados.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CTA -->
 <section class="cta-section">
   <div class="cta-inner reveal">
@@ -867,7 +1073,60 @@
   },{threshold:.08});
   document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
 
-  // COUNTERS
+  // FORM WEBHOOK
+  async function submitForm() {
+    const btn = document.getElementById('submitBtn');
+    const nome      = document.getElementById('nome').value.trim();
+    const email     = document.getElementById('email').value.trim();
+    const telefone  = document.getElementById('telefone').value.trim();
+    const instagram = document.getElementById('instagram').value.trim();
+    const linkedin  = document.getElementById('linkedin').value.trim();
+    const segmento  = document.getElementById('segmento').value;
+    const mensagem  = document.getElementById('mensagem').value.trim();
+
+    if (!nome || !email || !telefone) {
+      showToast('⚠️', 'Preencha nome, e-mail e telefone.', 'error'); return;
+    }
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!emailOk) { showToast('⚠️', 'E-mail inválido.', 'error'); return; }
+
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    const payload = {
+      nome, email, telefone, instagram, linkedin, segmento, mensagem,
+      origem: 'site-jordao-automacao',
+      data: new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })
+    };
+
+    try {
+      const res = await fetch('https://webhook.joaojordaoia.shop/webhook/formulario-meusite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok || res.status === 200 || res.status === 201) {
+        document.getElementById('formFields').classList.add('hide');
+        document.getElementById('formSuccess').classList.add('show');
+      } else {
+        throw new Error('status ' + res.status);
+      }
+    } catch(err) {
+      showToast('✕', 'Erro ao enviar. Tente via WhatsApp.', 'error');
+      btn.classList.remove('loading');
+      btn.disabled = false;
+    }
+  }
+
+  function showToast(icon, msg, type) {
+    const t = document.getElementById('toast');
+    t.querySelector('.toast-icon').textContent = icon;
+    t.querySelector('.toast-msg').textContent = msg;
+    t.className = 'toast ' + type;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
   function countUp(el){
     const t=+el.dataset.target; if(isNaN(t)) return;
     let c=0,step=t/50;
@@ -879,5 +1138,12 @@
   },{threshold:.4});
   const sb=document.querySelector('.stats-bar'); if(sb) sObs.observe(sb);
 </script>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon"></span>
+  <span class="toast-msg"></span>
+</div>
+
 </body>
 </html>
